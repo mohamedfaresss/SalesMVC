@@ -1,0 +1,29 @@
+﻿@model SalesMVC.Models.ProductPrice
+
+<form asp-action="Create" class="card p-4">
+
+    <select asp-for="ProductId" class="form-control mb-3">
+        @foreach (var p in ViewBag.Products)
+        {
+            <option value="@p.ProductId">
+                @p.ProductName
+            </option>
+        }
+    </select>
+
+    <select asp-for="CustomerTypeId" class="form-control mb-3">
+        @foreach (var t in ViewBag.Types)
+        {
+            <option value="@t.CustomerTypeId">
+                @t.TypeName
+            </option>
+        }
+    </select>
+
+    <input asp-for="Price" class="form-control mb-3" />
+
+    <button class="btn btn-success">
+        Save
+    </button>
+
+</form>

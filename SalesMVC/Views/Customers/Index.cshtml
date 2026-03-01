@@ -1,0 +1,59 @@
+﻿@model IEnumerable<SalesMVC.Models.CustomerVM>
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between mb-3">
+        <h2>Customers</h2>
+
+        <a asp-action="Create"
+           class="btn btn-primary">
+            + Add Customer
+        </a>
+    </div>
+
+    <table class="table table-bordered table-hover shadow">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Customer Type</th>
+                <th width="200">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var c in Model)
+            {
+                <tr>
+
+                    <td>@c.CustomerName</td>
+
+                    <td>
+                        <span class="badge bg-info">
+                            @c.TypeName
+                        </span>
+                    </td>
+
+                    <td>
+                        <a asp-action="Edit"
+                           asp-route-id="@c.CustomerId"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@c.CustomerId"
+                           class="btn btn-danger btn-sm">
+                            Delete
+                        </a>
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

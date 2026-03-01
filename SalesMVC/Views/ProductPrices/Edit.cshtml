@@ -1,0 +1,73 @@
+﻿@model SalesMVC.Models.ProductPrice
+
+<div class="container mt-5">
+
+    <h3>Edit Product Price</h3>
+
+    <form asp-action="Edit"
+          class="card shadow p-4">
+
+        <!-- Primary Key -->
+        <input type="hidden"
+               asp-for="PriceId" />
+
+        <!-- Product -->
+        <div class="mb-3">
+            <label class="form-label">
+                Product
+            </label>
+
+            <select asp-for="ProductId"
+                    class="form-control">
+
+                @foreach (var p in ViewBag.Products)
+                {
+                    <option value="@p.ProductId">
+                        @p.ProductName
+                    </option>
+                }
+
+            </select>
+        </div>
+
+        <!-- Customer Type -->
+        <div class="mb-3">
+            <label class="form-label">
+                Customer Type
+            </label>
+
+            <select asp-for="CustomerTypeId"
+                    class="form-control">
+
+                @foreach (var t in ViewBag.Types)
+                {
+                    <option value="@t.CustomerTypeId">
+                        @t.TypeName
+                    </option>
+                }
+
+            </select>
+        </div>
+
+        <!-- Price -->
+        <div class="mb-3">
+            <label class="form-label">
+                Price
+            </label>
+
+            <input asp-for="Price"
+                   class="form-control" />
+        </div>
+
+        <button class="btn btn-primary">
+            Update
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Back
+        </a>
+
+    </form>
+
+</div>

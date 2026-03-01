@@ -1,0 +1,31 @@
+﻿@model SalesMVC.Models.Customer
+
+<div class="container mt-5">
+
+    <div class="card shadow p-4">
+
+        <h4 class="text-danger">
+            Are you sure you want to delete?
+        </h4>
+
+        <h5>@Model.CustomerName</h5>
+
+        <form asp-action="DeleteConfirmed">
+
+            <input type="hidden"
+                   asp-for="CustomerId" />
+
+            <button class="btn btn-danger">
+                Delete
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>

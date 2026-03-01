@@ -1,0 +1,43 @@
+﻿@model IEnumerable<SalesMVC.Models.ProductPriceVM>
+
+<div class="container mt-5">
+
+	<h2>Product Prices</h2>
+
+	<a asp-action="Create" class="btn btn-primary mb-3">
+		Add Price
+	</a>
+
+	<table class="table table-bordered shadow">
+		<thead class="table-dark">
+			<tr>
+				<th>Product</th>
+				<th>Customer Type</th>
+				<th>Price</th>
+				<th></th>
+			</tr>
+		</thead>
+
+		<tbody>
+			@foreach (var item in Model)
+			{
+				<tr>
+					<td>@item.ProductName</td>
+					<td>@item.TypeName</td>
+					<td>@item.Price</td>
+
+					<td>
+						<a asp-action="Edit"
+						   asp-route-id="@item.PriceId"
+						   class="btn btn-warning btn-sm">Edit</a>
+
+						<a asp-action="Delete"
+						   asp-route-id="@item.PriceId"
+						   class="btn btn-danger btn-sm">Delete</a>
+					</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+
+</div>
